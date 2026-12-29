@@ -14,7 +14,7 @@ export const hrCategories: HRCategory[] = [
     "items": [
       {
         "q": "Tell me about yourself.",
-        "a": "I'm Rishabh Tiwari, a Full Stack Developer with around 3 years of experience working primarily on the MERN stack — React.js, Next.js, Node.js, Express.js, and MongoDB. In my current role, I've been building and maintaining scalable SaaS applications end-to-end — right from designing the database schema to shipping production-ready UI. Some of the core things I've worked on include authentication and role-based access control, Stripe payment integrations, booking systems, rewards and promo code engines, and reporting/analytics dashboards. I also work closely with designers, QA, and product managers in an agile setup, so I'm comfortable owning a feature independently as well as collaborating in a team. What I enjoy most about full-stack development is that I get to think about both the user experience and the system architecture — how a feature looks on the frontend and how it scales on the backend. I'm now looking for a role where I can take on more ownership, work on more complex/scalable systems, and continue growing as a full-stack engineer."
+        "a": "I'm Rishabh Tiwari, a Full Stack Developer with around 2 years of hands-on development experience working primarily on the MERN stack — React.js, Next.js, Node.js, Express.js, and MongoDB. Most recently, I worked at 2Digit Innovations until 30 November 2026, where I built and maintained scalable SaaS applications end-to-end — right from designing the database schema to shipping production-ready UI. Some of the core things I worked on include authentication and role-based access control, Stripe payment integrations, booking systems, rewards and promo code engines, and reporting/analytics dashboards. I also worked closely with designers, QA, and product managers in an agile setup, so I'm comfortable owning a feature independently as well as collaborating in a team.\n\nI'm also expanding my expertise into AI Engineering, particularly Python, FastAPI, LLM integrations, and RAG-based applications. I'm currently building practical, learning-based AI projects using the OpenAI API, Vector Databases, and LangChain / LangGraph to strengthen my skills. I'm available for immediate joining and looking for a 5-day Work from Office role in Noida, Greater Noida, or Gurugram where I can take on meaningful ownership and grow as an engineer."
       }
     ]
   },
@@ -26,8 +26,8 @@ export const hrCategories: HRCategory[] = [
         "a": "Because I bring hands-on, production experience — not just theoretical knowledge. I've already built and shipped SaaS features that real users interact with — booking flows, payments, rewards systems. I can pick up a requirement and take it from database design to deployed feature without needing much hand-holding. I'm also quick to adapt to new codebases and comfortable working under sprint deadlines, which I think adds immediate value rather than a long ramp-up period."
       },
       {
-        "q": "Why are you looking for a change?",
-        "a": "I've learned a lot in my current role — I've built multiple full-stack modules and worked across the entire stack, which has been great for my growth. But I'm now looking for a role that offers more scale, more complex problems to solve, and better growth opportunities — both in terms of the technology I get to work with and compensation that reflects the ownership I've taken on. I want to keep growing as an engineer, and I felt it's the right time to explore that."
+        "q": "Why did you leave your previous role, and what are you looking for next?",
+        "a": "I worked at 2Digit Innovations until 30 November 2026, where I learned a lot building multiple full-stack SaaS modules end-to-end across React, Next.js, Node.js, Express, and MongoDB. After wrapping up there, I've been focusing on AI Full Stack Engineering — building practical personal projects with Python, FastAPI, LLMs, and RAG. I'm now looking for a full-time, 5-day Work from Office role in Noida, Greater Noida, or Gurugram that offers strong technical challenges, more ownership, and long-term growth as a full-stack engineer."
       },
       {
         "q": "What are your strengths and weaknesses?",
@@ -43,7 +43,15 @@ export const hrCategories: HRCategory[] = [
       },
       {
         "q": "What are your salary expectations?",
-        "a": "Based on my experience — around 3 years of full-stack development where I've independently shipped production SaaS features including payments, RBAC, and reporting systems — I'm looking at a package in the range of 7 to 8 LPA. That said, I'm flexible and open to discussing based on the role's scope, the learning opportunity, and the overall compensation structure."
+        "a": "Based on my around 2 years of hands-on full-stack development experience — where I've independently shipped production SaaS features including payments, RBAC, booking flows, and reporting systems — my target salary is ₹5 LPA. That said, I'm open to discussing the overall compensation structure based on the role's scope and growth opportunities."
+      },
+      {
+        "q": "What is your notice period, and when can you join?",
+        "a": "I'm available for immediate joining. I completed my tenure at 2Digit Innovations on 30 November 2026, so there is no notice period pending and I can join right away."
+      },
+      {
+        "q": "What are your preferred job locations and work mode?",
+        "a": "My preferred locations are Noida, Greater Noida, and Gurugram. I'm specifically looking for a Work from Office role with a 5-day working schedule, as I enjoy collaborating closely with product, design, and engineering teammates in person."
       },
       {
         "q": "This offer is lower than your expectation — will you negotiate or accept?",
@@ -55,8 +63,12 @@ export const hrCategories: HRCategory[] = [
     "title": "Current Role, Projects & Achievements",
     "items": [
       {
-        "q": "Walk me through your current responsibilities.",
-        "a": "Day to day, I build frontend applications in React and Next.js, and develop backend REST APIs using Node.js and Express. I handle database design and optimization in MongoDB and MySQL depending on the project. Beyond core development, I've implemented authentication systems, payment integrations, rewards/promo engines, and reporting modules. I also review code for teammates and work on improving performance and scalability of existing features."
+        "q": "Walk me through your responsibilities in your previous role.",
+        "a": "In my previous role at 2Digit Innovations, I built frontend applications in React.js and Next.js, and developed backend REST APIs using Node.js and Express.js. I handled database design and optimization in MongoDB, and implemented authentication systems (JWT + RBAC), Stripe payment integrations, booking flows, rewards/promo engines, and reporting modules. I also reviewed code for teammates and worked on improving performance and scalability of existing features."
+      },
+      {
+        "q": "What have you been working on recently? Tell me about your AI Engineering skills.",
+        "a": "Alongside my around 2 years of production experience in React.js, Next.js, Node.js, Express.js, and MongoDB, I'm studying AI Full Stack Engineering and building practical, learning-based personal projects to strengthen my skills — particularly with Python, FastAPI, OpenAI API, LLMs, RAG, Vector Databases, and LangChain / LangGraph. To be transparent, these AI applications are hands-on personal projects rather than production client work, and they've given me a solid practical foundation in integrating LLM and RAG workflows into full-stack apps."
       },
       {
         "q": "Tell me about a project you're proud of.",
@@ -124,7 +136,7 @@ export const hrCategories: HRCategory[] = [
     ]
   },
   {
-    "title": "Advanced HR Questions (3+ YOE)",
+    "title": "Advanced HR Questions (2+ YOE)",
     "items": [
       {
         "q": "What's the most technically challenging problem you've solved?",
@@ -176,8 +188,8 @@ export const hrCategories: HRCategory[] = [
         "a": "For me it's less about strict hours and more about sustainability — I want to be doing my best work, and that doesn't happen if I'm burnt out. In practice that means being focused and efficient during work hours, communicating early if something's going to spill over, and not treating being \"always online\" as a badge of honor. I've found that well-rested, focused engineering hours produce better code than long stretched-out ones anyway, so it's not even a trade-off in my experience."
       },
       {
-        "q": "Are you comfortable with remote or hybrid work and async collaboration?",
-        "a": "Yes, I've worked in setups that required a lot of async collaboration with designers, QA, and PMs, and I'm comfortable with it as long as there's a habit of writing things down clearly — PR descriptions, ticket context, quick recordings when needed. I default to over-communicating in async settings rather than assuming context, which I've found avoids most of the friction people associate with remote work."
+        "q": "Are you comfortable with remote, hybrid, or work-from-office collaboration?",
+        "a": "My preference is Work from Office with a 5-day working schedule in Noida, Greater Noida, or Gurugram, as I value direct, in-person collaboration with teammates. At the same time, I'm also comfortable with async collaboration across designers, QA, and PMs — writing clear PR descriptions, ticket context, and documentation so nothing gets lost."
       },
       {
         "q": "How do you handle being blocked by a dependency on another team?",

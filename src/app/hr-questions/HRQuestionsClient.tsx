@@ -11,8 +11,8 @@ const totalQuestions = hrCategories.reduce((sum, cat) => sum + cat.items.length,
 const finalTips = [
   "Don't memorize word-for-word — internalize the structure, speak naturally.",
   'Always have 1–2 concrete project examples ready — booking system, RBAC, Stripe integration, rewards engine. Numbers matter (200+ users, 100+ transactions, 40% faster load times).',
-  "Salary conversation: state your number confidently (7–8 LPA), don't apologize for it.",
-  'For "why leaving current company": stay positive, frame it as growth-seeking, never criticize your current employer.',
+  "Salary conversation: state your number confidently (₹5 LPA), don't apologize for it.",
+  'For "why leaving previous company": stay positive, frame it as growth-seeking and AI upskilling, never criticize your previous employer.',
   "Research the company before every interview — 2 minutes on their product page and LinkedIn goes a long way.",
   'Practice out loud, especially the self-introduction — it sets the tone for the rest of the interview.',
 ];
