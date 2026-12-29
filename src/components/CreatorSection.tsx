@@ -27,11 +27,11 @@ const CreatorSection: React.FC = () => {
                 </span>
               </h2>
               <p className="mt-2 text-sm font-medium text-[#c2410c] dark:text-[#fdba74]">
-                Full Stack Developer | MERN &amp; Next.js Specialist | SaaS Architect
+                Full Stack Developer | MERN, Next.js &amp; AI Engineering
               </p>
 
               <p className="mt-4 text-sm leading-relaxed text-gray-600 sm:text-base dark:text-gray-300">
-                Full Stack Developer at <strong>22DigitInnovations Pvt. Ltd.</strong> with a proven track record of building and deploying <strong>9 production applications</strong> serving <strong>300+ active users</strong>. Passionate about clean architecture, system design, performance optimization, and shipping production-ready web apps.
+                Full Stack Developer with around 2 years of hands-on experience (most recently at <strong>2Digit Innovations</strong> until Nov 2026) building and deploying <strong>9 production applications</strong> serving <strong>300+ active users</strong>. Currently expanding into AI Full Stack Engineering — building practical projects with Python, FastAPI, LLMs, RAG, and LangGraph.
               </p>
 
               {/* Stat badges */}

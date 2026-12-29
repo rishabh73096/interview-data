@@ -728,6 +728,37 @@ Write an MCP server exposing two read-only tools over a local SQLite file and co
 - "The prompt says don't delete" as the only safeguard
 - Declaring success from the model's own claim without verifying`,
       },
+      {
+        id: 'n8n-ai-automation',
+        title: 'n8n & AI Workflow Automation',
+        duration: '1-2 weeks',
+        content: `> Connect AI models with business apps (Gmail, Google Sheets, Telegram, CRMs) to automate real workflows.
+
+## Learn
+
+- **n8n fundamentals**: triggers, webhooks, HTTP Request nodes (GET/POST/PUT/DELETE), JSON data transformation, conditional logic (IF / Switch), loops, scheduling, and error handling
+- **n8n + AI integration**: AI Agent node, OpenAI & Gemini integrations, AI-powered classification, retries, and human-in-the-loop approvals
+- **Real business automation use cases**:
+  - Website form → Google Sheets → automatic follow-up email
+  - Customer enquiry → AI classification + RAG lookup → Telegram / WhatsApp / Email reply + CRM update
+  - Appointment booking & automated reminders (salons, clinics, travel agencies)
+  - E-commerce order notifications, support ticket triage, and lead qualification
+
+## Task
+
+Build an end-to-end n8n AI customer support workflow: webhook receives an enquiry → AI classifies intent and fetches knowledge → sends a response → logs the conversation to Google Sheets or a CRM.
+
+## Production checklist
+
+- Every webhook validates auth/secret headers
+- Retries and error-notification branches configured for failed API nodes
+- Human approval step before sending irreversible external actions
+
+## Common mistakes
+
+- Building fragile multi-agent chains when a clean deterministic workflow + one LLM node is enough
+- Leaving webhooks unauthenticated or skipping error workflows`,
+      },
     ],
   },
   {

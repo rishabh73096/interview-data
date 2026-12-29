@@ -1,6 +1,13 @@
 import React from 'react';
 import PageHero from '../components/PageHero';
 import CreatorSection from '../components/CreatorSection';
+import { qaCategories } from '../data/interviewQA';
+import { hrCategories } from '../data/hrQuestions';
+import { aiRoadmapChapters } from '../data/roadmapAI';
+
+const totalQA = qaCategories.reduce((sum, cat) => sum + cat.items.length, 0);
+const totalHR = hrCategories.reduce((sum, cat) => sum + cat.items.length, 0);
+const totalAIPhases = aiRoadmapChapters.reduce((sum, ch) => sum + ch.phases.length, 0);
 
 const sections: {
   href: string;
@@ -10,143 +17,159 @@ const sections: {
   description: string;
   icon: React.ReactNode;
 }[] = [
-  {
-    href: '/components',
-    title: 'Live Components',
-    stat: '26 components',
-    count: 26,
-    description:
-      'Real, working React components — Accordion, Kanban Board, Infinite Scroll, Autocomplete and more. Every one is live on the page with its full source code one click away.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
-        <polyline points="8 6 2 12 8 18" />
-        <polyline points="16 6 22 12 16 18" />
-      </svg>
-    ),
-  },
-  {
-    href: '/interview-qa',
-    title: 'Quick Interview Q&A',
-    stat: '224 questions',
-    count: 224,
-    description:
-      'Short, 1–2 line answers across JavaScript, React, Node, databases, system design, Git, TypeScript and more — with runnable code examples for the ones that need them. Built for a fast pass before an interview.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
-        <path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-        <line x1="9" y1="9" x2="15" y2="9" />
-        <line x1="9" y1="13" x2="12" y2="13" />
-      </svg>
-    ),
-  },
-  {
-    href: '/system-design',
-    title: 'System Design Notebook',
-    stat: '119 topics · 29 chapters',
-    count: 119,
-    description:
-      'FAANG-level notebook notes — estimation, databases, caching, scaling, replication, sharding, queues, Kafka, CAP, consensus, quorums, gossip, Merkle trees, Bloom filters, HyperLogLog, LSM vs B-tree, CDC, OLAP, real-time streaming, newsfeed fan-out, geospatial, CRDTs, HTTP/3, gRPC, Snowflake IDs, video pipelines, double-entry ledgers, ML system design — plus the interview framework, latency numbers, and full worked designs (Twitter, Chat, YouTube, Uber, Dynamo, Dropbox).',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
-        <polygon points="12 2 2 7 12 12 22 7 12 2" />
-        <polyline points="2 17 12 22 22 17" />
-        <polyline points="2 12 12 17 22 12" />
-      </svg>
-    ),
-  },
-  {
-    href: '/system-design-roadmap',
-    title: 'System Design Roadmap',
-    stat: '177 topics · 4 tracks',
-    count: 177,
-    description:
-      'A backend + frontend + mobile + AI system design checklist split into basic, medium and hard — each topic tagged with the companies that typically ask it (Google, Microsoft, Amazon, Meta and more), linked to the notebook, with a saved progress tracker.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
-        <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
-        <line x1="8" y1="2" x2="8" y2="18" />
-        <line x1="16" y1="6" x2="16" y2="22" />
-      </svg>
-    ),
-  },
-  {
-    href: '/coding-questions',
-    title: 'Coding Practice',
-    stat: '112 problems',
-    count: 112,
-    description:
-      'Arrays, strings, objects, async/Promise patterns, real-world utilities (debounce, deep clone, memoize) and machine-coding tasks (LRU cache, EventEmitter, Trie). Click one to open a VS-Code-style editor with autocomplete on the right, edit, and Run.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
-        <polyline points="4 17 10 11 4 5" />
-        <line x1="12" y1="19" x2="20" y2="19" />
-      </svg>
-    ),
-  },
-  {
-    href: '/project-modules',
-    title: 'Project Modules Explained',
-    stat: '26 modules',
-    count: 26,
-    description:
-      'The modules every "explain how you built X" interview question is about — authentication, RBAC, rewards/loyalty, payments, booking slots, notifications, multi-tenancy — each with the data model, the flow, the tricky parts, and the follow-ups interviewers ask.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
-        <rect x="3" y="3" width="7" height="7" rx="1" />
-        <rect x="14" y="3" width="7" height="7" rx="1" />
-        <rect x="14" y="14" width="7" height="7" rx="1" />
-        <rect x="3" y="14" width="7" height="7" rx="1" />
-      </svg>
-    ),
-  },
-  {
-    href: '/roadmap',
-    title: 'Full Stack AI Roadmap',
-    stat: '62 phases',
-    count: 62,
-    description:
-      'A phase-by-phase career track from MERN / Next.js developer to Full Stack AI Engineer — advanced web & backend, system design, LLM apps, production RAG, agents and MCP, with career levels and portfolio projects.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
-        <circle cx="12" cy="12" r="3" />
-        <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
-      </svg>
-    ),
-  },
-  {
-    href: '/roadmap-ai',
-    title: 'AI Engineering Roadmap',
-    stat: '35 phases · 9 stages',
-    count: 35,
-    description:
-      'Zero-to-production AI track with MacBook setup — Python, just-enough ML, LLM apps, RAG, agents and MCP, evals, safety, fine-tuning, serving, AI system design, five projects and a 16-week plan.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
-        <rect x="4" y="4" width="16" height="16" rx="2" />
-        <rect x="9" y="9" width="6" height="6" />
-        <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
-      </svg>
-    ),
-  },
-  {
-    href: '/roadmap-mobile',
-    title: 'React Native Roadmap',
-    stat: '41 stages',
-    count: 41,
-    description:
-      'A separate parallel track from your React knowledge to production-level React Native + TypeScript — fundamentals, UI, state, device features, production hardening, just-enough native, both app stores, and 5 projects.',
-    icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
-        <rect x="7" y="2" width="10" height="20" rx="2" />
-        <line x1="11" y1="18" x2="13" y2="18" />
-      </svg>
-    ),
-  },
-];
+    {
+      href: '/components',
+      title: 'Live Components',
+      stat: '26 components',
+      count: 26,
+      description:
+        'Real, working React components — Accordion, Kanban Board, Infinite Scroll, Autocomplete and more. Every one is live on the page with its full source code one click away.',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
+          <polyline points="8 6 2 12 8 18" />
+          <polyline points="16 6 22 12 16 18" />
+        </svg>
+      ),
+    },
+    {
+      href: '/interview-qa',
+      title: 'Quick Interview Q&A',
+      stat: `${totalQA} questions`,
+      count: totalQA,
+      description:
+      'Short, easy-to-understand answers across JavaScript, React, Node, databases, system design, Git, TypeScript, and AI Full Stack Engineering — with runnable code examples for the ones that need them.',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
+          <path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          <line x1="9" y1="9" x2="15" y2="9" />
+          <line x1="9" y1="13" x2="12" y2="13" />
+        </svg>
+      ),
+    },
+    {
+      href: '/system-design',
+      title: 'System Design Notebook',
+      stat: '119 topics · 29 chapters',
+      count: 119,
+      description:
+        'FAANG-level notebook notes — estimation, databases, caching, scaling, replication, sharding, queues, Kafka, CAP, consensus, quorums, gossip, Merkle trees, Bloom filters, HyperLogLog, LSM vs B-tree, CDC, OLAP, real-time streaming, newsfeed fan-out, geospatial, CRDTs, HTTP/3, gRPC, Snowflake IDs, video pipelines, double-entry ledgers, ML system design — plus the interview framework, latency numbers, and full worked designs (Twitter, Chat, YouTube, Uber, Dynamo, Dropbox).',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
+          <polygon points="12 2 2 7 12 12 22 7 12 2" />
+          <polyline points="2 17 12 22 22 17" />
+          <polyline points="2 12 12 17 22 12" />
+        </svg>
+      ),
+    },
+    {
+      href: '/system-design-roadmap',
+      title: 'System Design Roadmap',
+      stat: '177 topics · 4 tracks',
+      count: 177,
+      description:
+        'A backend + frontend + mobile + AI system design checklist split into basic, medium and hard — each topic tagged with the companies that typically ask it (Google, Microsoft, Amazon, Meta and more), linked to the notebook, with a saved progress tracker.',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
+          <polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6" />
+          <line x1="8" y1="2" x2="8" y2="18" />
+          <line x1="16" y1="6" x2="16" y2="22" />
+        </svg>
+      ),
+    },
+    {
+      href: '/coding-questions',
+      title: 'Coding Practice',
+      stat: '112 problems',
+      count: 112,
+      description:
+        'Arrays, strings, objects, async/Promise patterns, real-world utilities (debounce, deep clone, memoize) and machine-coding tasks (LRU cache, EventEmitter, Trie). Click one to open a VS-Code-style editor with autocomplete on the right, edit, and Run.',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
+          <polyline points="4 17 10 11 4 5" />
+          <line x1="12" y1="19" x2="20" y2="19" />
+        </svg>
+      ),
+    },
+    {
+      href: '/project-modules',
+      title: 'Project Modules Explained',
+      stat: '26 modules',
+      count: 26,
+      description:
+        'The modules every "explain how you built X" interview question is about — authentication, RBAC, rewards/loyalty, payments, booking slots, notifications, multi-tenancy — each with the data model, the flow, the tricky parts, and the follow-ups interviewers ask.',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
+          <rect x="3" y="3" width="7" height="7" rx="1" />
+          <rect x="14" y="3" width="7" height="7" rx="1" />
+          <rect x="14" y="14" width="7" height="7" rx="1" />
+          <rect x="3" y="14" width="7" height="7" rx="1" />
+        </svg>
+      ),
+    },
+    {
+      href: '/hr-questions',
+      title: 'HR & Behavioral Prep',
+      stat: `${totalHR} questions`,
+      count: totalHR,
+      description:
+        'Full, speakable answers for self-introduction, salary expectations, availability, conflict handling, ownership stories, and AI upskilling — tailored for full-stack developer interviews.',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
+          <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />
+          <circle cx="9" cy="7" r="4" />
+          <path d="M23 21v-2a4 4 0 0 0-3-3.87" />
+          <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+        </svg>
+      ),
+    },
+    {
+      href: '/roadmap',
+      title: 'Full Stack AI Roadmap',
+      stat: '62 phases',
+      count: 62,
+      description:
+        'A phase-by-phase career track from MERN / Next.js developer to Full Stack AI Engineer — advanced web & backend, system design, LLM apps, production RAG, agents and MCP, with career levels and portfolio projects.',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
+          <circle cx="12" cy="12" r="3" />
+          <path d="M12 2v4M12 18v4M2 12h4M18 12h4" />
+        </svg>
+      ),
+    },
+    {
+      href: '/roadmap-ai',
+      title: 'AI Engineering Roadmap',
+      stat: `${totalAIPhases} phases · ${aiRoadmapChapters.length} stages`,
+      count: totalAIPhases,
+      description:
+        'Zero-to-production AI track with MacBook setup — Python, just-enough ML, LLM apps, RAG, agents and MCP, evals, safety, fine-tuning, serving, AI system design, five projects and a 16-week plan.',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
+          <rect x="4" y="4" width="16" height="16" rx="2" />
+          <rect x="9" y="9" width="6" height="6" />
+          <path d="M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3" />
+        </svg>
+      ),
+    },
+    {
+      href: '/roadmap-mobile',
+      title: 'React Native Roadmap',
+      stat: '41 stages',
+      count: 41,
+      description:
+        'A separate parallel track from your React knowledge to production-level React Native + TypeScript — fundamentals, UI, state, device features, production hardening, just-enough native, both app stores, and 5 projects.',
+      icon: (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-6 w-6">
+          <rect x="7" y="2" width="10" height="20" rx="2" />
+          <line x1="11" y1="18" x2="13" y2="18" />
+        </svg>
+      ),
+    },
+  ];
 
 const statTiles = [
   { label: 'Live components', value: '26' },
-  { label: 'Q&A questions', value: '224' },
+  { label: 'Q&A questions', value: String(totalQA) },
   { label: 'Coding problems', value: '112' },
   { label: 'Roadmap phases', value: '100+' },
 ];
