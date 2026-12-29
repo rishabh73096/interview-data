@@ -29,7 +29,7 @@ const RoadmapAIPage: React.FC = () => (
       <>
         {totalPhases} phases from <strong>zero setup to production AI engineer</strong> — Python, just-enough ML,
         LLM apps, RAG, agents and MCP, evals, safety, fine-tuning, serving, AI system design, five projects and a
-        16-week plan. Each phase has what to learn, a production checklist, interview questions and common mistakes.
+        16-week plan. Each phase has what to learn, a production checklist and common mistakes.
       </>
     }
     crossLinks={[

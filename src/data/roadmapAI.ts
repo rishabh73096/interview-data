@@ -32,9 +32,9 @@ This is the **dedicated AI Engineering track**. The main Full Stack AI roadmap s
 
 ## Study each topic through this filter
 
-1. What is it? 2. Why do I need it? 3. How does it work? 4. When to use it? 5. When NOT to use it? 6. Real-world example. 7. Small coding task. 8. Production version (errors, cost, latency, safety). 9. Interview questions. 10. Common mistakes.
+1. What is it? 2. Why do I need it? 3. How does it work? 4. When to use it? 5. When NOT to use it? 6. Real-world example. 7. Small coding task. 8. Production version (errors, cost, latency, safety). 9. Common mistakes.
 
-Every phase gives you a **Learn** list, a **Production checklist**, **Interview questions** and **Common mistakes**. You do the coding task and write the "when NOT to use it" note yourself.
+Every phase gives you a **Learn** list, a **Production checklist** and **Common mistakes**. You do the coding task and write the "when NOT to use it" note yourself.
 
 ## Ground rules that save months
 
@@ -130,12 +130,6 @@ You mostly **use** foundation models through APIs or open weights, and own every
 - Can you explain, in one sentence each, what a model, a prompt, an embedding and a token are?
 - Do you know which problems need ML at all? Many need a SQL query or a rule
 
-## Interview questions
-
-- Difference between ML engineer and AI engineer?
-- When would you NOT use an LLM?
-- Predictive vs generative AI — how does evaluation differ?
-
 ## Common mistakes
 
 - Using an LLM for a deterministic problem (parsing a date, summing numbers)
@@ -165,12 +159,6 @@ You mostly **use** foundation models through APIs or open weights, and own every
 - Types checked (pyright/mypy), lint/format (ruff) in CI
 - Every external call has a timeout, retry policy and logging
 - No secrets in code
-
-## Interview questions
-
-- Why is \`async\` important for LLM apps? What blocks the event loop?
-- Pydantic vs dataclass vs TypedDict?
-- GIL — what does it mean for a CPU-bound vs I/O-bound workload?
 
 ## Common mistakes
 
@@ -204,12 +192,6 @@ You mostly **use** foundation models through APIs or open weights, and own every
 - You can sketch what happens to a 768-dim vector when you compare it with another
 - You can explain why lowering temperature reduces randomness but not hallucination
 
-## Interview questions
-
-- Cosine similarity vs dot product — when are they equal?
-- What does softmax do and why is there a temperature?
-- What is overfitting and how do you detect it?
-
 ## Common mistakes
 
 - Spending months on theory before building anything
@@ -241,12 +223,6 @@ Pick a Kaggle tabular dataset, build a baseline, beat it with gradient boosting,
 - Data and model versioned; metrics tracked per run
 - Monitoring for drift after deploy
 
-## Interview questions
-
-- Precision vs recall — which matters for fraud, which for spam?
-- How do you handle a 99:1 class imbalance?
-- What is data leakage? Give an example.
-
 ## Common mistakes
 
 - Evaluating on training data
@@ -276,12 +252,6 @@ Train a tiny classifier (MNIST or a small text classifier) with your own loop an
 - Reproducible runs (seeds, config file, logged metrics)
 - Checkpoints saved; a validation curve that you actually looked at
 
-## Interview questions
-
-- What does backpropagation compute?
-- Why does Adam usually train faster than plain SGD?
-- What is the vanishing-gradient problem?
-
 ## Common mistakes
 
 - Forgetting \`model.eval()\` and \`no_grad()\` at inference
@@ -310,13 +280,6 @@ Train a tiny classifier (MNIST or a small text classifier) with your own loop an
 
 - You can estimate tokens from characters (~4 chars/token in English as a rough rule) and cost from tokens
 - You know your model's context limit and what happens when you exceed it
-
-## Interview questions
-
-- Explain self-attention to a backend engineer
-- Why is generation sequential and how does the KV cache help?
-- Pre-training vs fine-tuning vs RLHF?
-- Why do LLMs struggle with exact counting?
 
 ## Common mistakes
 
@@ -355,12 +318,6 @@ Write a \`chat()\` wrapper with: retries, timeout, logging of latency + tokens, 
 - Per-user and global rate limits; a hard budget cap
 - Secrets from env/secret manager; PII policy decided before logging prompts
 
-## Interview questions
-
-- How do you make an LLM call reliable in production?
-- 429 vs 529 vs timeout — how does your handling differ?
-- How would you cut the cost of a chat feature by 50%?
-
 ## Common mistakes
 
 - Retrying non-idempotent tool calls
@@ -394,12 +351,6 @@ Take one task (e.g. classify support tickets). Write 3 prompt versions, score ea
 - Regression eval runs before any prompt change ships
 - Untrusted input always wrapped and labelled as data
 
-## Interview questions
-
-- How do you know a prompt change made things better?
-- Few-shot vs fine-tuning — when each?
-- How do you stop a model leaking its system prompt?
-
 ## Common mistakes
 
 - Editing prompts live in production with no eval
@@ -431,12 +382,6 @@ Build an "order assistant" with tools \`get_order\`, \`cancel_order\`, \`search_
 - Authorization checked in **your** tool code using the real user identity — never trust the model's claim about who the user is
 - Tool timeouts, retries, and an audit log of every call
 
-## Interview questions
-
-- Who actually executes a tool call?
-- How do you prevent a tool from being abused via prompt injection?
-- How do you handle malformed JSON from the model?
-
 ## Common mistakes
 
 - Tools that take free-form strings where an enum would do
@@ -463,11 +408,6 @@ Build an "order assistant" with tools \`get_order\`, \`cancel_order\`, \`search_
 - Token count measured per request and alerted on growth
 - Memory has an owner, a retention policy and a delete path (privacy)
 - Summaries tested for losing critical facts
-
-## Interview questions
-
-- Design memory for a chatbot that talks to a user for months
-- How do you keep cost flat as a conversation gets long?
 
 ## Common mistakes
 
@@ -498,11 +438,6 @@ Extract fields from 20 invoice PDFs into a typed schema and measure field-level 
 - Files virus-scanned, size-limited, stored in object storage not the DB
 - PII in images handled (redaction, retention)
 
-## Interview questions
-
-- OCR + LLM vs a vision model — trade-offs?
-- Design a voice assistant and list the latency budget per step
-
 ## Common mistakes
 
 - Sending full-resolution images when a downscale is enough
@@ -528,11 +463,6 @@ Extract fields from 20 invoice PDFs into a typed schema and measure field-level 
 - A dashboard of cost per feature/user/day with alerts
 - Model choice justified by eval numbers, not vibes
 - A tested fallback path
-
-## Interview questions
-
-- How would you reduce LLM cost 10× without hurting quality?
-- Open-weights vs API — when do you self-host?
 
 ## Common mistakes
 
@@ -569,12 +499,6 @@ Embed 1,000 documents, store them in pgvector, and write a search function with 
 - Index version stored with every vector; zero-downtime re-index plan
 - Permissions enforced **in the query filter**, not after retrieval
 - Embedding calls batched, retried, cached
-
-## Interview questions
-
-- HNSW vs brute-force — when is exact search fine?
-- How do you handle updated and deleted documents?
-- How do you do multi-tenant isolation in a vector DB?
 
 ## Common mistakes
 
@@ -620,11 +544,6 @@ Build a Q&A bot over your own notes/PDFs with citations. Try 3 chunk sizes and c
 - Every answer shows its sources; "I don't know" when retrieval is weak
 - PII and secrets scrubbed at ingestion
 
-## Interview questions
-
-- How do you pick chunk size?
-- How do you keep the index in sync with source documents?
-
 ## Common mistakes
 
 - Chunking by raw characters mid-sentence / mid-table
@@ -650,11 +569,6 @@ Build a Q&A bot over your own notes/PDFs with citations. Try 3 chunk sizes and c
 - Retrieval measured separately from generation: recall@k, MRR
 - Latency budget: embed + search + rerank + generate
 - Fallback when retrieval is empty or low-confidence
-
-## Interview questions
-
-- Why is pure vector search not enough?
-- How would you debug "the answer is in the docs but the bot missed it"?
 
 ## Common mistakes
 
@@ -682,11 +596,6 @@ Build a Q&A bot over your own notes/PDFs with citations. Try 3 chunk sizes and c
 - A tested rule for "retrieve vs answer from context vs ask a clarifying question"
 - SQL tools read-only, row-limited, schema-restricted
 - Source-of-truth and conflict policy documented
-
-## Interview questions
-
-- Design RAG for a company wiki with per-team permissions
-- RAG vs fine-tuning vs long context — pick for a legal-research product
 
 ## Common mistakes
 
@@ -732,11 +641,6 @@ Build a research agent with \`search_web\` and \`read_page\` tools, a step limit
 - Every step traced and replayable
 - Side-effecting tools gated (confirmation, dry-run, undo)
 
-## Interview questions
-
-- Agent vs workflow — how do you choose?
-- How do you stop an agent stuck in a loop?
-
 ## Common mistakes
 
 - Giving an agent 30 tools at once
@@ -762,11 +666,6 @@ Build a research agent with \`search_web\` and \`read_page\` tools, a step limit
 - State persisted so runs survive deploys and crashes
 - Sub-agent failures do not crash the parent
 - Cost attribution per run and per sub-agent
-
-## Interview questions
-
-- When is multi-agent worse than one good agent?
-- How would you make a 20-minute agent run resumable?
 
 ## Common mistakes
 
@@ -797,11 +696,6 @@ Write an MCP server exposing two read-only tools over a local SQLite file and co
 - Allow-list of servers; review what each can do
 - Audit log of tool calls
 
-## Interview questions
-
-- What problem does MCP solve compared with ad-hoc function calling?
-- How can an MCP server be used to attack an agent?
-
 ## Common mistakes
 
 - Installing random community servers with broad access
@@ -828,11 +722,6 @@ Write an MCP server exposing two read-only tools over a local SQLite file and co
 - Irreversible tool = approval or undo path
 - Agent runs are replayable from logs
 - Kill switch and per-tenant disable flag
-
-## Interview questions
-
-- How do you let an agent send emails safely?
-- How do you test an agent that is non-deterministic?
 
 ## Common mistakes
 
@@ -871,12 +760,6 @@ Create a 60-case eval for one of your earlier projects and wire it into CI so a 
 - Every incident adds a new eval case
 - Judge prompts themselves tested
 
-## Interview questions
-
-- How would you evaluate a customer-support bot before launch?
-- Limits of LLM-as-judge?
-- How big should an eval set be?
-
 ## Common mistakes
 
 - Evaluating on the same examples used to write the prompt
@@ -903,11 +786,6 @@ Create a 60-case eval for one of your earlier projects and wire it into CI so a 
 - Any bad answer can be traced back to exact prompt + context + model
 - Dashboards: cost/day, p95 latency, failure rate, eval trend
 - Budget alarms with automatic throttling
-
-## Interview questions
-
-- What would you log for every LLM call?
-- A user says "the bot got worse this week" — how do you investigate?
 
 ## Common mistakes
 
@@ -937,12 +815,6 @@ Create a 60-case eval for one of your earlier projects and wire it into CI so a 
 - Threat model written for each tool-enabled feature
 - Injection test cases in the eval suite and in CI
 - Authorization always enforced in code, never by prompt
-
-## Interview questions
-
-- Explain indirect prompt injection with an example
-- How do you secure an email-reading agent?
-- Is a system prompt a security boundary?
 
 ## Common mistakes
 
@@ -977,11 +849,6 @@ Create a 60-case eval for one of your earlier projects and wire it into CI so a 
 - Fine-tuned model has its own eval gate and rollback
 - Retraining trigger defined (drift, new data)
 
-## Interview questions
-
-- RAG vs fine-tuning — decide for a support bot that needs company policy + a brand voice
-- What is LoRA and why is it cheap?
-
 ## Common mistakes
 
 - Fine-tuning to inject facts that change weekly
@@ -1012,11 +879,6 @@ Run a small open model locally, point your Stage 3 \`chat()\` wrapper at it thro
 - Quality measured on your eval, not on public leaderboards alone
 - Plan for security patches and model upgrades
 
-## Interview questions
-
-- How much memory does a 7B model need at 4-bit?
-- Why can quantization hurt some tasks more than others?
-
 ## Common mistakes
 
 - Choosing a model by leaderboard rank, not by your own eval
@@ -1043,12 +905,6 @@ Run a small open model locally, point your Stage 3 \`chat()\` wrapper at it thro
 - Load test with realistic prompt/response length distributions
 - Autoscaling and admission control so overload degrades gracefully
 - GPU utilization, queue time, TTFT dashboards
-
-## Interview questions
-
-- Why is decode memory-bound?
-- Explain continuous batching and why it beats static batching
-- How would you serve 1,000 concurrent chat users?
 
 ## Common mistakes
 
@@ -1095,11 +951,6 @@ Traces, evals, cost
 - Kill switch per feature and per model
 - Cost and latency SLOs defined and alerted
 
-## Interview questions
-
-- Draw the architecture for a document-Q&A SaaS used by 1,000 companies
-- Where would you put caching and what are the correctness risks?
-
 ## Common mistakes
 
 - Calling the provider directly from every service
@@ -1107,7 +958,7 @@ Traces, evals, cost
       },
       {
         id: 'ai-system-design',
-        title: 'AI System Design Interviews',
+        title: 'AI System Design',
         duration: '2-3 weeks',
         content: `> A growing share of senior interviews. Same framework as classic system design plus AI-specific trade-offs.
 
@@ -1137,12 +988,6 @@ Traces, evals, cost
 
 Each of these is listed with the companies that ask them in the **System Design Roadmap → AI** tab.
 
-## Interview questions
-
-- Design ChatGPT-like chat for 10M users
-- How do you evaluate before and after launch?
-- How do you control the cost as usage grows 100×?
-
 ## Common mistakes
 
 - Only drawing boxes with "LLM" in the middle — never discussing evals, cost or failure
@@ -1169,11 +1014,6 @@ Each of these is listed with the companies that ask them in the **System Design 
 
 - A prompt change goes through review + eval + canary like any deploy
 - Reproduce any past answer from stored versions
-
-## Interview questions
-
-- How do you roll out a new model version safely?
-- What is training/serving skew and how do you prevent it?
 
 ## Common mistakes
 
@@ -1202,11 +1042,6 @@ Each of these is listed with the companies that ask them in the **System Design 
 - Every AI output is labelled, editable and reportable
 - Rendering is sanitized (no raw HTML/URLs from the model)
 
-## Interview questions
-
-- Design the UX for an AI feature that is wrong 10% of the time
-- Streaming chat UI: state management, scroll behaviour, abort handling
-
 ## Common mistakes
 
 - Hiding uncertainty, then losing trust after one wrong answer
@@ -1216,7 +1051,7 @@ Each of these is listed with the companies that ask them in the **System Design 
   },
   {
     id: 'ai-career',
-    title: 'Stage 9 — Projects, Interview Prep & Timeline',
+    title: 'Stage 9 — Projects & Timeline',
     phases: [
       {
         id: 'ai-projects',
@@ -1252,40 +1087,6 @@ Model gateway with routing + fallback + budgets, a self-hosted open model behind
 - Clean code, tests, and a demo video`,
       },
       {
-        id: 'ai-interview-prep',
-        title: 'Interview Preparation for AI Engineer Roles',
-        duration: 'Ongoing',
-        content: `> What loops usually test, and how to prepare for each part.
-
-## Typical rounds
-
-1. **Coding** — Python/data structures; sometimes build a small LLM feature live (call API, parse JSON, handle errors)
-2. **ML/LLM fundamentals** — tokens, attention, embeddings, sampling, overfitting, metrics
-3. **Applied LLM** — prompting, structured output, tools, RAG design, evals
-4. **System design** — AI system design (Stage 8), plus classic backend design
-5. **Behavioural** — ownership, ambiguity, a failure you debugged
-6. **Take-home / project deep-dive** — be ready to explain every trade-off in your capstone
-
-## Preparation plan
-
-- Re-build a tiny RAG and a tiny agent from scratch on a whiteboard
-- Memorise numbers you can reason with: tokens ≈ ¾ of a word, typical latency per step, cost per million tokens ranges (verify current ones)
-- Practise explaining: "how do you know it works?" — answer with eval design every time
-- Do 3 mock AI system designs out loud (see the System Design Roadmap → AI tab)
-
-## Questions to be ready for
-
-- Why did you pick this model, and how did you verify it?
-- A model update made quality drop — what do you do?
-- How do you handle hallucinations in a high-stakes domain?
-- What would you NOT automate with an agent?
-
-## Common mistakes
-
-- Framework name-dropping without explaining what it hides
-- No numbers: no accuracy, latency or cost figures for your own projects`,
-      },
-      {
         id: 'ai-timeline',
         title: 'Suggested 16-Week Timeline',
         duration: 'Plan',
@@ -1303,17 +1104,17 @@ Model gateway with routing + fallback + budgets, a self-hosted open model behind
 | 12 | Evals + observability + safety | Project 4 |
 | 13-14 | Fine-tuning, open models, serving | Local model behind your gateway |
 | 15 | Production architecture + MLOps | Project 5 design doc |
-| 16 | Interview prep, mock designs | 3 recorded mock interviews |
+| 16 | Capstone polish & deployment | Live deployed Project 5 + README & demo |
 
 ## Weekly rhythm
 
-- Mon–Thu: learn one topic with the 10-point filter, code the task
-- Fri: write the "when NOT to use it" and interview answers in your own words
-- Weekend: project time + revise the week via the Quick Q&A and System Design pages
+- Mon–Thu: learn one topic, code the task
+- Fri: write the "when NOT to use it" note in your own words
+- Weekend: project time + revise the week
 
 ## Keep this alive
 
-- Re-read the **Common mistakes** of each phase before the matching interview
+- Re-read the **Common mistakes** of each phase as you build
 - Update your eval set every time something breaks
 - Models change monthly — spend an hour per week reading release notes and re-running your evals`,
       },
