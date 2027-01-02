@@ -10,28 +10,31 @@ import { slugify, anchorFromText } from '../../lib/anchor';
 
 const totalQuestions = qaCategories.reduce((sum, cat) => sum + cat.items.length, 0);
 
-type LevelKey = 'top25' | 'top50' | 'top100' | 'all';
+type LevelKey = 'resume' | 'top25' | 'top50' | 'top100' | 'all';
 
 // Tiers are cumulative: Top 50 = tier 1+2, Top 100 = tier 1+2+3, All = everything.
-// undefined `maxTier` means no filtering (show every question).
+// `resume` filters to questions directly matched to your current CV.
 const LEVELS: { key: LevelKey; label: string; sub: string; maxTier?: 1 | 2 | 3 }[] = [
+  { key: 'resume', label: 'My Resume', sub: 'Matched to your current CV' },
   { key: 'top25', label: 'Top 25', sub: 'Interview day · 30-45 min', maxTier: 1 },
   { key: 'top50', label: 'Top 50', sub: '1 day before · 60-90 min', maxTier: 2 },
   { key: 'top100', label: 'Top 100', sub: '2-3 days before · ~2 hrs', maxTier: 3 },
   { key: 'all', label: 'All Questions', sub: 'Reference library' },
 ];
 
-const countForLevel = (maxTier?: 1 | 2 | 3) =>
+const countForLevel = (lvl: { key: LevelKey; maxTier?: 1 | 2 | 3 }) =>
   qaCategories.reduce(
     (sum, cat) =>
       sum +
-      cat.items.filter((item) => maxTier === undefined || (item.tier !== undefined && item.tier <= maxTier))
-        .length,
+      cat.items.filter((item) => {
+        if (lvl.key === 'resume') return item.resume === true;
+        return lvl.maxTier === undefined || (item.tier !== undefined && item.tier <= lvl.maxTier);
+      }).length,
     0
   );
 
 const levelCounts: Record<LevelKey, number> = LEVELS.reduce(
-  (acc, lvl) => ({ ...acc, [lvl.key]: countForLevel(lvl.maxTier) }),
+  (acc, lvl) => ({ ...acc, [lvl.key]: countForLevel(lvl) }),
   {} as Record<LevelKey, number>
 );
 
@@ -42,6 +45,14 @@ const InterviewQAPage: React.FC = () => {
   const activeLevel = LEVELS.find((l) => l.key === level) ?? LEVELS[LEVELS.length - 1];
 
   const byLevel = useMemo(() => {
+    if (activeLevel.key === 'resume') {
+      return qaCategories
+        .map((cat) => ({
+          ...cat,
+          items: cat.items.filter((item) => item.resume === true),
+        }))
+        .filter((cat) => cat.items.length > 0);
+    }
     if (activeLevel.maxTier === undefined) return qaCategories;
     return qaCategories
       .map((cat) => ({
