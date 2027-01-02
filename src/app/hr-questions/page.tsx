@@ -4,7 +4,7 @@ import HRQuestionsClient from './HRQuestionsClient';
 export const metadata: Metadata = {
   title: 'HR & Behavioral Interview Questions',
   description:
-    '39 HR and behavioral interview questions with full, speakable answers — self-introduction, salary negotiation, conflict handling, ownership stories, leadership and more, for full-stack developer interviews.',
+    '40 HR and behavioral interview questions with full, speakable answers — self-introduction, salary negotiation, conflict handling, ownership stories, leadership and more, for full-stack developer interviews.',
   keywords: [
     'HR interview questions',
     'behavioral interview questions',
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'HR & Behavioral Interview Questions',
     description:
-      '39 HR and behavioral interview questions with full, speakable answers for full-stack developer interviews.',
+      '40 HR and behavioral interview questions with full, speakable answers for full-stack developer interviews.',
     type: 'website',
   },
 };
